@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import type { ContentSectionData } from "../../types";
 import { media } from "../../services/media";
 import { Icon } from "../ui/Icon";
@@ -8,7 +7,6 @@ type Props = {
   data: ContentSectionData;
   /** Teplejší podklad — pro odlišení sousedních sekcí. */
   muted?: boolean;
-  extraAction?: ReactNode;
 };
 
 /**
@@ -18,7 +16,7 @@ type Props = {
  *
  * Nadpis jde vždy přes celou šířku, ať se neláme do úzkého proužku.
  */
-export function ContentSection({ data, muted = false, extraAction }: Props) {
+export function ContentSection({ data, muted = false }: Props) {
   if (data.visible === false) return null;
 
   const titleId = data.anchor ? `${data.anchor}-title` : undefined;
@@ -66,7 +64,7 @@ export function ContentSection({ data, muted = false, extraAction }: Props) {
             </ul>
           ) : null}
 
-          {data.cta || data.ctaSecondary || extraAction ? (
+          {data.cta || data.ctaSecondary ? (
             <div className="btn-group content__cta reveal">
               {data.cta ? (
                 <Button href={data.cta.href}>{data.cta.label}</Button>
@@ -76,7 +74,6 @@ export function ContentSection({ data, muted = false, extraAction }: Props) {
                   {data.ctaSecondary.label}
                 </Button>
               ) : null}
-              {extraAction}
             </div>
           ) : null}
         </div>

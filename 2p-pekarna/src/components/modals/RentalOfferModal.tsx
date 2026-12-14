@@ -3,6 +3,7 @@ import { pekarnaConfig } from "../../data/pekarna";
 import offer from "../../data/rental-offer.json";
 import type { Translations } from "../../i18n";
 import { asset } from "../../utils/asset";
+import { Button } from "../ui/Button";
 import { Icon } from "../ui/Icon";
 import { Modal } from "../ui/Modal";
 
@@ -14,7 +15,7 @@ type Props = {
 export function RentalOfferModal({ t, onClose }: Props) {
   const [activePhoto, setActivePhoto] = useState(0);
   const photo = offer.photos[activePhoto];
-  const { phone, email } = pekarnaConfig.contact;
+  const { phone } = pekarnaConfig.contact;
 
   return (
     <Modal
@@ -50,10 +51,16 @@ export function RentalOfferModal({ t, onClose }: Props) {
             <dd>{offer.dimensions}</dd>
           </dl>
           <div className="rental-offer__contact">
-            <a className="btn btn--primary btn--block" href={`mailto:${email}?subject=${encodeURIComponent(offer.emailSubject)}`}>
-              <Icon name="mail" size={18} />
-              {offer.emailLabel}
-            </a>
+            <Button
+              href={offer.contactHref}
+              block
+              onClick={(event) => {
+                if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) onClose();
+              }}
+            >
+              {offer.contactLabel}
+              <Icon name="arrow-right" size={18} />
+            </Button>
             <a className="btn btn--ghost btn--block" href={`tel:${phone.replace(/\s/g, "")}`}>
               <Icon name="phone" size={18} />
               {phone}
