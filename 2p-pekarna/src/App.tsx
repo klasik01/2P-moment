@@ -18,7 +18,7 @@ import { useRoute } from "./hooks/useRoute";
 
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
-import { LegalModal } from "./components/modals";
+import { LegalModal, RentalOfferModal } from "./components/modals";
 import { CookieConsentBanner, IntroVideoModal } from "./components/overlays";
 import { legalDocuments, type LegalId } from "./data/legal";
 import { pekarnaConfig } from "./data/pekarna";
@@ -36,6 +36,7 @@ import commercialJson from "./data/commercial.json";
 import aboutJson from "./data/about.json";
 import contactJson from "./data/contact.json";
 import reservationJson from "./data/reservation.json";
+import rentalOffer from "./data/rental-offer.json";
 
 import "./styles/main.scss";
 
@@ -54,6 +55,23 @@ function App() {
   const [cookieConsent, setCookieConsentState] =
     useState<CookieConsentState>(() => getCookieConsent());
   const [legalOpen, setLegalOpen] = useState<LegalId | null>(null);
+  const [showRentalOffer, setShowRentalOffer] = useState(() => {
+    if (!rentalOffer.visible) return false;
+    try {
+      return sessionStorage.getItem(rentalOffer.storageKey) === null;
+    } catch {
+      return true;
+    }
+  });
+
+  const closeRentalOffer = () => {
+    setShowRentalOffer(false);
+    try {
+      sessionStorage.setItem(rentalOffer.storageKey, "1");
+    } catch {
+      // The dialog still closes if browser storage is unavailable.
+    }
+  };
 
   // Uvítací video — jen při příchodu (ne po refreshi), když je zapnuté
   // v configu a je nastavený zdroj.
@@ -86,7 +104,13 @@ function App() {
       case "/ubytovani":
         return <AccommodationPage t={t} data={accommodation} />;
       case "/komercni-prostory":
-        return <CommercialPage t={t} data={commercial} />;
+        return (
+          <CommercialPage
+            t={t}
+            data={commercial}
+            onRentalOfferOpen={rentalOffer.visible ? () => setShowRentalOffer(true) : undefined}
+          />
+        );
       case "/o-pekarne":
         return <AboutPage data={about} />;
       case "/rezervace":
@@ -134,6 +158,8 @@ function App() {
           t={t}
           onClose={() => { markIntroSeen(); setShowIntro(false); }}
         />
+      ) : showRentalOffer ? (
+        <RentalOfferModal t={t} onClose={closeRentalOffer} />
       ) : null}
     </>
   );

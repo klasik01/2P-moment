@@ -1,0 +1,102 @@
+@use "../abstracts" as *;
+
+.rental-offer {
+  background: var(--color-bg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+
+  &__layout {
+    max-height: inherit;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    @include up($bp-md) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    }
+  }
+
+  &__gallery {
+    position: relative;
+    background: var(--color-bg-alt);
+  }
+
+  &__photo {
+    width: 100%;
+    height: clamp(10rem, 27svh, 15rem);
+    object-fit: cover;
+
+    @include up($bp-md) {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-position: 85% center;
+    }
+  }
+
+  &__thumbnails {
+    display: flex;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-lg);
+    background: var(--color-bg-alt);
+
+    @include up($bp-md) {
+      position: absolute;
+      inset: auto 0 0;
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    button {
+      width: calc(var(--tap-target) * 1.4);
+      height: var(--tap-target);
+      padding: 2px;
+      border: 2px solid transparent;
+      border-radius: var(--radius-sm);
+
+      &[aria-pressed="true"], &:hover { border-color: var(--color-primary-dark); }
+      &:focus-visible { @include focus-ring; }
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  &__body {
+    display: grid;
+    align-content: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+
+    @include up($bp-md) {
+      gap: var(--space-lg);
+      min-height: 28rem;
+      padding: var(--space-3xl) var(--space-xl) var(--space-xl);
+    }
+
+    h2 { text-wrap: balance; }
+    p { margin: 0; color: var(--color-text-muted); }
+  }
+
+  &__spec {
+    margin: 0;
+    padding: var(--space-sm) 0;
+    border-block: 1px solid var(--color-border);
+
+    dt { color: var(--color-text-muted); font-size: var(--fs-sm); }
+    dd { margin: 0; font-weight: var(--fw-semibold); }
+  }
+
+  &__contact {
+    display: grid;
+    gap: var(--space-xs);
+
+    .btn--primary {
+      background: var(--color-primary-dark);
+      &:hover { background: var(--color-text); }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "visible": true,
+  "storageKey": "2p-pekarna-rental-workshop-dismissed",
+  "title": "Prostor k pronájmu v centru Pacova",
+  "description": "Dílna, autoservis, výrobní prostor nebo provozní zázemí. Dvoje vrata, nové osvětlení a elektroinstalace.",
+  "dimensions": "7,6 × 7,4 × 3,5 m",
+  "dimensionsLabel": "Rozměry (d × š × v)",
+  "photos": [
+    { "src": "/images/rental-workshop/workshop.jpg", "alt": "Celkový pohled na prostor se dvěma vraty" },
+    { "src": "/images/rental-workshop/interior.jpg", "alt": "Interiér dílny s novým stropním osvětlením" },
+    { "src": "/images/rental-workshop/doors.jpg", "alt": "Pohled na dvojici dřevěných vrat zevnitř" }
+  ],
+  "openLabel": "Zobrazit aktuální nabídku",
+  "emailLabel": "Domluvit prohlídku",
+  "emailSubject": "Prohlídka prostoru k pronájmu v Pekárně Pacov"
+}
